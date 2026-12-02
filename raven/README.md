@@ -184,3 +184,9 @@ restart
 - `resolution` shows the selected size. `resolution normal` restores 640x480 / 320x240, and `resolution 1024x768` selects a custom desktop size.
 
 This does **not** modify the HERO V2 JAR or other hosts. Some mobile game clients may not scale their internal graphics even if the MicroEmulator device becomes larger. If Enzonic is using a different launcher than Raven, these console commands will not appear; confirm its startup runtime first.
+
+## Enzonic: standalone HERO Emulator V2 using the existing launcher
+
+Keep the current ptero-launcher.jar and Startup settings. Upload your original HERO-Emulator-V2.jar to the server root (next to ptero-launcher.jar and game.jar), then type `update` in the existing Raven console. The main branch now detects that exact root filename and switches to the standalone HERO console automatically. No branch import or startup change is required. The HERO display defaults to 1280x800 and the window resize helper attempts to fill it. Existing nro-data and game.jar are preserved; HERO writes separately to hero-data. Other deployments without the root HERO JAR keep their previous runtime.
+
+Use `vnc`, `status`, `restart`, `stop`, `start`, `logs`, and `update` in the new console. Remove or move the root HERO JAR and run `update` (or restart the hosting server) to return to the original Raven runtime. Direct VNC requires the host's allocated TCP port. Actual Enzonic startup and resize remain unverified.
