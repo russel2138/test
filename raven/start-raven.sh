@@ -6,6 +6,17 @@ ROOT="${NRO_ROOT:-${HOME:-/home/container}}"
 DATA="${NRO_DATA:-$ROOT/nro-data}"
 export NRO_ROOT="$ROOT" NRO_DATA="$DATA"
 
+# Uploading the standalone HERO JAR at the server root explicitly opts in to
+# the Enzonic-style runner. Other Raven deployments keep their existing flow.
+# This runs before the MicroEmulator bootstrap and uses the same main checkout
+# that the existing ptero-launcher.jar and Raven update already pull.
+if [[ -s "$ROOT/HERO-Emulator-V2.jar" && ! -L "$ROOT/HERO-Emulator-V2.jar" ]]; then
+  REPO_ROOT="$(cd "$SCRIPT_DIR/.." && pwd)"
+  export ENZONIC_ROOT="$ROOT" HERO_REPO_ROOT="$REPO_ROOT"
+  echo "[raven] Standalone HERO detected; starting HERO console (1280x800)."
+  exec bash "$REPO_ROOT/enzonic/console.sh" --no-fetch
+fi
+
 mkdir -p "$ROOT/games" "$ROOT/emulators"
 mkdir -p "$DATA" "$DATA/.vnc" "$DATA/microemu-home/.microemulator/suite-null"
 chmod +x "$SCRIPT_DIR/bootstrap-runtime.sh" "$SCRIPT_DIR/nroctl.sh"
