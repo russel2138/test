@@ -120,7 +120,7 @@ install_focal_runtime() {
   # microemu/. Keep VNC native files under nro-data/vnc; MicroEmulator remains
   # at nro-data/microemu for backward compatibility.
   tar -xzf "$tmp" -C "$VNC" --exclude='./microemu' --exclude='microemu'
-  if [[ ! -s "$MICROEMU/microemulator.jar" ]]; then
+  if [[ "${RAVEN_SKIP_MICROEMU:-0}" != 1 && ! -s "$MICROEMU/microemulator.jar" ]]; then
     tar -xzf "$tmp" -C "$DATA" ./microemu 2>/dev/null ||       tar -xzf "$tmp" -C "$DATA" microemu
   fi
   rm -f "$tmp"
@@ -229,6 +229,7 @@ SRC
   echo "[bootstrap] TigerVNC runtime + XKB data ready"
 }
 
-ensure_java17
-ensure_microemu
+# Standalone HERO runtime can reuse a host Java and does not need MicroEmulator.
+if [[ "${RAVEN_SKIP_JAVA:-0}" != 1 ]]; then ensure_java17; fi
+if [[ "${RAVEN_SKIP_MICROEMU:-0}" != 1 ]]; then ensure_microemu; fi
 ensure_vnc
